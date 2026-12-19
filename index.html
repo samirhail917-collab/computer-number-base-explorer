@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Number Base Explorer</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#eef2ff;color:#1e1b4b;margin:0;padding:32px}main{max-width:720px;margin:auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 10px 30px #0002}label{display:block;margin:16px 0 6px;font-weight:650}input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #b6bce8;width:100%;box-sizing:border-box}button{background:#4338ca;color:#fff;border:0;margin-top:20px;cursor:pointer;font-weight:700}#out{background:#eef2ff;padding:16px;border-radius:12px;margin-top:20px;line-height:1.8;font-family:ui-monospace,monospace;word-break:break-all}</style></head>
+<body><main><h1>🔢 Computer Number Base Explorer</h1>
+<p>Convert a number from any base between 2 and 36 into decimal, binary, octal and hexadecimal. A quick study aid for computer science students.</p>
+<label for="num">Number (digits and letters A to Z)</label><input id="num" value="2D">
+<label for="base">Its base (2 to 36)</label><input id="base" type="number" min="2" max="36" step="1" value="16">
+<button id="go">Convert</button><div id="out" aria-live="polite"></div>
+<p><strong>Remember:</strong> binary is base 2, octal is base 8, decimal is base 10 and hexadecimal is base 16.</p></main>
+<script>
+const out=document.getElementById('out');
+function calc(){const raw=document.getElementById('num').value.trim().toUpperCase();const base=Number(document.getElementById('base').value);
+if(!Number.isInteger(base)||base<2||base>36){out.textContent='Please choose a whole-number base from 2 to 36.';return;}
+const digits='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+if(!raw||raw.split('').some(ch=>digits.indexOf(ch)<0||digits.indexOf(ch)>=base)){out.textContent='That number is not valid in base '+base+'. Check each digit is smaller than the base.';return;}
+const dec=parseInt(raw,base);
+if(!Number.isSafeInteger(dec)){out.textContent='That number is too large to convert exactly here. Try a shorter one.';return;}
+out.innerHTML='Base '+base+': '+raw+'<br>Decimal (base 10): '+dec+'<br>Binary (base 2): '+dec.toString(2)+'<br>Octal (base 8): '+dec.toString(8)+'<br>Hexadecimal (base 16): '+dec.toString(16).toUpperCase();}
+document.getElementById('go').addEventListener('click',calc);calc();
+</script></body></html>
